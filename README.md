@@ -27,11 +27,13 @@ By query type:
 
 | Type | Base | Fine-tuned (run 2) | Self-trained |
 |---|---|---|---|
-| Joins | 46.6% | 53.2% | 59.3% |
-| GROUP BY | 58.1% | 60.3% | 68.6% |
-| Nested queries and set operations | 46.5% | 56.0% | 53.5% |
-| Simple | 84.7% | 83.5% | 83.8% |
-| Queries that fail to run | 146 | 98 | 68 |
+| Joins | 49.5% | 53.2% | 59.3% |
+| GROUP BY | 57.0% | 60.3% | 68.6% |
+| Nested queries and set operations | 50.3% | 56.0% | 53.5% |
+| Simple | 85.0% | 83.5% | 83.8% |
+| Queries that fail to run | 144 | 98 | 68 |
+
+All three use the same prompt (schema + 3 example values).
 
 Postgres, on the three demo databases (257 dev questions), the scores are 42.8% for the base model, 42.0% for run 2 and 45.5% for the self-trained model. With so few questions none of these differences is significant (z = 1.0 against the base model). These databases are also harder than average, and about 20 of the misses are cases where Spider's reference answer depends on SQLite behaviour (see below).
 
