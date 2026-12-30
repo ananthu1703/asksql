@@ -1,0 +1,15 @@
+# Postgres for the demo. Only reachable from this machine.
+services:
+  db:
+    image: postgres:17-alpine
+    container_name: asksql-postgres
+    environment:
+      POSTGRES_USER: asksql
+      POSTGRES_PASSWORD: asksql
+      POSTGRES_DB: asksql
+    ports:
+      - "127.0.0.1:5544:5432"
+    volumes:
+      - asksql-pg:/var/lib/postgresql/data
+volumes:
+  asksql-pg:

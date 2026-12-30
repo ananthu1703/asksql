@@ -1,0 +1,34 @@
+# LoRA fine-tune of Qwen2.5-Coder-1.5B-Instruct on Spider, sized for a 16 GB M2.
+# Same as lora.yaml, but the prompts use the demo schema layout with 3 example values per text column.
+# Run: uv run mlx_lm.lora -c configs/lora-ex3.yaml
+model: Qwen/Qwen2.5-Coder-1.5B-Instruct
+train: true
+data: data/processed/mlx-ex3
+seed: 0
+
+fine_tune_type: lora
+num_layers: 16          # adapt the top 16 of 28 layers (faster backward pass)
+lora_parameters:
+  rank: 16
+  scale: 20.0
+  dropout: 0.05
+
+mask_prompt: true       # learn the SQL answer only, not the schema text in the prompt
+max_seq_length: 2048
+grad_checkpoint: true   # trades some speed for memory
+
+batch_size: 4
+grad_accumulation_steps: 2   # effective batch of 8
+iters: 1000                  # about 1 pass over 8,146 examples
+learning_rate: 2e-5         # 1e-4 made the loss blow up
+lr_schedule:
+  name: cosine_decay
+  warmup: 50
+  arguments: [2e-5, 1000, 1e-6]
+optimizer: adamw
+
+steps_per_report: 25
+steps_per_eval: 250
+val_batches: 25
+save_every: 250
+adapter_path: adapters/r16-ex3

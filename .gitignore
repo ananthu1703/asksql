@@ -1,0 +1,12 @@
+__pycache__/
+.venv/
+*.pyc
+.DS_Store
+
+# Downloaded data, models and training output (large, rebuilt by the scripts)
+data/raw/
+data/processed/
+models/
+adapters/
+runs/
+mlruns/
